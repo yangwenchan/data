@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntigravityIDE 數據儀表板</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="bg-indigo-700 text-white p-4 shadow-lg">
+        <div class="container mx-auto">
+            <h1 class="text-xl font-bold">AntigravityIDE 使用者調查儀表板</h1>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-sm text-gray-500 uppercase">主要使用者</h3>
+                <p class="text-3xl font-bold text-indigo-600">中階管理職</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-sm text-gray-500 uppercase">最熱門工具</h3>
+                <p class="text-3xl font-bold text-indigo-600">ChatGPT</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-sm text-gray-500 uppercase">平均效率提升評分</h3>
+                <p class="text-3xl font-bold text-indigo-600">3.8 / 5.0</p>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 class="text-lg font-semibold mb-4">AI 工具使用佔比</h2>
+                <canvas id="toolChart"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 class="text-lg font-semibold mb-4">工作效率提升感受</h2>
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // AI 工具佔比圓餅圖
+        const toolCtx = document.getElementById('toolChart').getContext('2d');
+        new Chart(toolCtx, {
+            type: 'pie',
+            data: {
+                labels: ['ChatGPT', 'Gemini', 'NotebookLM', '其他'],
+                datasets: [{
+                    data: [55, 25, 10, 10],
+                    backgroundColor: ['#4F46E5', '#6366F1', '#818CF8', '#C7D2FE']
+                }]
+            }
+        });
+
+        // 效率提升長條圖
+        const effCtx = document.getElementById('efficiencyChart').getContext('2d');
+        new Chart(effCtx, {
+            type: 'bar',
+            data: {
+                labels: ['無感', '略有幫助', '一般', '顯著提升', '極高效率'],
+                datasets: [{
+                    label: '人數',
+                    data: [2, 8, 15, 25, 10],
+                    backgroundColor: '#4F46E5'
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true } } }
+        });
+    </script>
+</body>
+</html>
